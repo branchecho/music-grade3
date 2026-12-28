@@ -1,69 +1,69 @@
-# ���ͺ��Ѷȷֲ�
+# 题型和难度分布
 
 ## common
 
-ģ���ȡ����
+模板抽取数：
 
-- common-3-������ʶ��211
-- common-2-������ʶ��212
-- common-3-��Ʒ��614
-- common-1-��Ʒ��613
-- common-3-Ϸ����174
-- common-2-�ֶӱ��ƣ�145
-- common-1-�����ң�217
-- common-2-Ϸ����174
-- common-2-��Ʒ��614
-- common-2-����������123
-- common-1-Ϸ����174
-- common-1-����������121
-- common-3-�ֶӱ��ƣ�143
-- common-1-������ʶ��210
-- common-1-���30
-- common-3-����������122
-- common-3-������77
-- common-1-������76
-- common-1-�ֶӱ��ƣ�144
-- common-3-�����ң�219
-- common-2-�����ң�218
-- common-3-������ã�75
-- common-1-������ã�77
-- common-2-������ã�78
-- common-3-���31
-- common-2-������77
-- common-2-���31
+- common-3-基础常识：211
+- common-2-基础常识：212
+- common-3-作品：614
+- common-1-作品：613
+- common-3-戏曲：174
+- common-2-乐队编制：145
+- common-1-作曲家：217
+- common-2-戏曲：174
+- common-2-作品：614
+- common-2-民族乐器：123
+- common-1-戏曲：174
+- common-1-民族乐器：121
+- common-3-乐队编制：143
+- common-1-基础常识：210
+- common-1-风格：30
+- common-3-民族乐器：122
+- common-3-民歌地域：77
+- common-1-民歌地域：76
+- common-1-乐队编制：144
+- common-3-作曲家：219
+- common-2-作曲家：218
+- common-3-声乐体裁：75
+- common-1-声乐体裁：77
+- common-2-声乐体裁：78
+- common-3-风格：31
+- common-2-民歌地域：77
+- common-2-风格：31
 
-�Ѷȳ�ȡ����{"1":5000}
+难度抽取数：{"1":5000}
 
 ## theory
 
-ģ���ȡ����
+模板抽取数：
 
-- source-scale-options��470
-- source-meter��156
-- source-notation-stem��265
-- source-interval-stem��300
-- source-consonance-choice��110
-- source-mode-choice��416
-- source-chord-choice��495
-- source-terms-choice��108
-- source-notation-choice��212
-- source-rhythm-choice��52
-- source-construct-from-root��151
-- source-terms��216
-- source-chord-stem��102
-- source-pentatonic-choice��54
-- source-mode-stem��104
-- source-interval-choice��495
-- source-duration��364
-- source-terms-stem��54
-- source-melody-degree��158
-- source-chord-from-third��102
-- source-melody-pentatonic��108
-- source-chord-degree��153
-- source-rhythm-grouping��104
-- source-interval-from-upper��200
-- source-chord-from-fifth��51
+- source-scale-options：470
+- source-meter：156
+- source-notation-stem：265
+- source-interval-stem：300
+- source-consonance-choice：110
+- source-mode-choice：416
+- source-chord-choice：495
+- source-terms-choice：108
+- source-notation-choice：212
+- source-rhythm-choice：52
+- source-construct-from-root：151
+- source-terms：216
+- source-chord-stem：102
+- source-pentatonic-choice：54
+- source-mode-stem：104
+- source-interval-choice：495
+- source-duration：364
+- source-terms-stem：54
+- source-melody-degree：158
+- source-chord-from-third：102
+- source-melody-pentatonic：108
+- source-chord-degree：153
+- source-rhythm-grouping：104
+- source-interval-from-upper：200
+- source-chord-from-fifth：51
 
-�Ѷȳ�ȡ����{"1":1756,"2":2368,"3":876}
+难度抽取数：{"1":1756,"2":2368,"3":876}
 
-��ʮ��ԭ�����ƣ���ԭ��ʵ���Ѷȷֲ���ȡ��δǿ��20/50/30������ԭ�⡣ģ������ʱ����ȷ��ʾ��
+受十套原题限制，按原题实际难度分布抽取；未强制20/50/30而改造原题。模板配额不足时有明确提示。

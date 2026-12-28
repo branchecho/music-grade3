@@ -9,23 +9,23 @@ const context=await browser.newContext({viewport:{width:1365,height:1000},accept
 const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
 const results=[];const pass=s=>{results.push(s);console.log('PASS '+s);};
 try{
- await page.goto(base);await page.getByRole('heading',{name:'��ÿһ�����⣬'}).waitFor();
+ await page.goto(base);await page.getByRole('heading',{name:'把每一道错题，'}).waitFor();
  await page.screenshot({path:'reports/desktop-home.png',fullPage:true});pass('desktop home and four entrances');
- await page.getByRole('navigation').getByRole('link',{name:'����֪ʶ'}).click();
- await page.getByRole('button',{name:'��ʼ�ۺ�ˢ��'}).click();await page.getByRole('heading',{name:/�� 1/}).waitFor();
+ await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();
+ await page.getByRole('button',{name:'开始综合刷题'}).click();await page.getByRole('heading',{name:/第 1/}).waitFor();
  const hasScore=await page.locator('svg').count();
  const q=await page.evaluate(async()=>{const request=indexedDB.open('music-grade3-learning',2);const db=await new Promise((res,rej)=>{request.onsuccess=()=>res(request.result);request.onerror=()=>rej(request.error)});return await new Promise((res,rej)=>{const req=db.transaction('records').objectStore('records').get('state');req.onsuccess=()=>res(req.result.active);req.onerror=()=>rej(req.error)});});
- await page.locator('.option').first().click();await page.getByRole('button',{name:'�ύ����'}).click();await page.locator('.explanation').first().waitFor();pass('practice immediate detailed explanation');
+ await page.locator('.option').first().click();await page.getByRole('button',{name:'提交本题'}).click();await page.locator('.explanation').first().waitFor();pass('practice immediate detailed explanation');
  await page.reload();await page.locator('.explanation').first().waitFor();pass('IndexedDB persistence after refresh');
- await page.getByRole('button',{name:'��ͣ��ϰ'}).click();await page.getByRole('heading',{name:'��Ϣһ�£���������'}).waitFor();assert.equal(await page.locator('.option').count(),0);await page.getByRole('button',{name:'��������',exact:true}).last().click();pass('pause and resume');
- page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'����������'}).click();await page.getByRole('heading',{name:'����ع�'}).waitFor();pass('50-question submission and scoring');
- await page.getByRole('navigation').getByRole('link',{name:'�ҵĴ��⼯'}).click();await page.getByRole('button',{name:'����֪ʶ',exact:true}).click();assert((await page.locator('.review-detail').count())>0);pass('automatic mistake collection');
- await page.getByRole('navigation').getByRole('link',{name:'���ֳ�ʶ'}).click();await page.getByRole('button',{name:'��ʼģ�⿼��'}).click();await page.locator('.option').first().click();assert.equal(await page.locator('.explanation').count(),0);await page.reload();assert.equal(await page.locator('.explanation').count(),0);pass('exam conceals answers including after refresh');
- page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'����������'}).click();await page.getByRole('heading',{name:'����ع�'}).waitFor();
- await page.getByRole('navigation').getByRole('link',{name:'ѧϰ����'}).click();const dl=page.waitForEvent('download');await page.getByRole('button',{name:'����JSON����'}).click();const download=await dl;await download.saveAs('reports/test-backup.json');pass('JSON export');
- const importDialogs=[];page.on('dialog',d=>{importDialogs.push(d.message());d.accept();});await page.locator('input[type=file]').setInputFiles('reports/test-backup.json');await page.getByText('���ݻָ��ɹ���').waitFor();pass('JSON restore with confirmation and pre-restore backup');
+ await page.getByRole('button',{name:'暂停练习'}).click();await page.getByRole('heading',{name:'休息一下，回来继续'}).waitFor();assert.equal(await page.locator('.option').count(),0);await page.getByRole('button',{name:'继续答题',exact:true}).last().click();pass('pause and resume');
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'交卷并评分'}).click();await page.getByRole('heading',{name:'逐题回顾'}).waitFor();pass('50-question submission and scoring');
+ await page.getByRole('navigation').getByRole('link',{name:'我的错题集'}).click();await page.getByRole('button',{name:'乐理知识',exact:true}).click();assert((await page.locator('.review-detail').count())>0);pass('automatic mistake collection');
+ await page.getByRole('navigation').getByRole('link',{name:'音乐常识'}).click();await page.getByRole('button',{name:'开始模拟考试'}).click();await page.locator('.option').first().click();assert.equal(await page.locator('.explanation').count(),0);await page.reload();assert.equal(await page.locator('.explanation').count(),0);pass('exam conceals answers including after refresh');
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'交卷并评分'}).click();await page.getByRole('heading',{name:'逐题回顾'}).waitFor();
+ await page.getByRole('navigation').getByRole('link',{name:'学习报告'}).click();const dl=page.waitForEvent('download');await page.getByRole('button',{name:'导出JSON备份'}).click();const download=await dl;await download.saveAs('reports/test-backup.json');pass('JSON export');
+ const importDialogs=[];page.on('dialog',d=>{importDialogs.push(d.message());d.accept();});await page.locator('input[type=file]').setInputFiles('reports/test-backup.json');await page.getByText('备份恢复成功。').waitFor();pass('JSON restore with confirmation and pre-restore backup');
  await page.setViewportSize({width:390,height:844});await page.goto(base+'#home');await page.screenshot({path:'reports/mobile-home.png',fullPage:true});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));pass('mobile width without page overflow');
- await page.getByRole('navigation').getByRole('link',{name:'����֪ʶ'}).click();await page.getByRole('button',{name:'��ʼ�ۺ�ˢ��'}).click();await page.locator('.option').first().waitFor();await page.screenshot({path:'reports/mobile-quiz.png',fullPage:true});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));pass('mobile quiz with scrollable notation');
+ await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();await page.getByRole('button',{name:'开始综合刷题'}).click();await page.locator('.option').first().waitFor();await page.screenshot({path:'reports/mobile-quiz.png',fullPage:true});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));pass('mobile quiz with scrollable notation');
  if(base.includes('127.0.0.1')&&!process.env.SKIP_GALLERY){
   // Render every active score through the actual React/VexFlow component, not a mock.
   await page.evaluate(async()=>{const {mountGallery}=await import('/music-grade3/tests/gallery.tsx');return mountGallery();});

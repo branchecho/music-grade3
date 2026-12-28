@@ -7,15 +7,15 @@ export function draw(state:State,module:Module,mode:Mode,topic?:string):Paper{
  if(mode==='topic'){pool=pool.filter(q=>q.knowledge_id===topic);size=Math.min(20,pool.length);}
  if(mode==='weak'){const weakness=new Map(weakest(state,module).map((x,i)=>[x.id,i]));pool=pool.filter(q=>weakness.has(q.knowledge_id));size=Math.min(20,pool.length);}
  if(mode==='review'){pool=pool.filter(q=>state.mistakes[q.question_id]&&!state.mistakes[q.question_id].mastered);size=Math.min(20,pool.length);}
- if(!size)throw Error('���޿���ϰ��Ŀ���������ۺ���ϰ����ѡ������֪ʶ�㡣');
+ if(!size)throw Error('暂无可练习题目。请先做综合练习，或选择其他知识点。');
  const fingerprints=new Set(pool.map(q=>q.semantic_fingerprint));
- if(fingerprints.size<size){if(mode==='practice'||mode==='exam')throw Error(`ֻ��${fingerprints.size}��������Ч�⣬�޷����50�⡣���Ḵ�ƴ�����`);size=fingerprints.size;}
+ if(fingerprints.size<size){if(mode==='practice'||mode==='exam')throw Error(`只有${fingerprints.size}道独立有效题，无法组成50题。不会复制凑数。`);size=fingerprints.size;}
  const selected:Question[]=[],used=new Set<string>(),ks:Record<string,number>={},ts:Record<string,number>={},ds:Record<string,number>={};
  const random=new Map(pool.map(q=>[q.question_id,Math.random()]));
  const templateLimit=Math.max(3,Math.ceil(size/Math.min(new Set(pool.map(q=>q.template_id)).size,12)));
  const total=pool.length;const ratios=Object.fromEntries([1,2,3].map(d=>[d,pool.filter(q=>q.difficulty===d).length/total]));
  const recent=new Set(state.papers.filter(p=>p.module===module).slice(-2).flatMap(p=>p.ids));
- while(selected.length<size){let candidates=pool.filter(q=>!used.has(q.semantic_fingerprint));if(module==='common'){const min=Math.min(...candidates.map(q=>(state.knowledgeUsage[q.knowledge_id]||0)+(ks[q.knowledge_id]||0)));candidates=candidates.filter(q=>(state.knowledgeUsage[q.knowledge_id]||0)+(ks[q.knowledge_id]||0)===min);}let capped=candidates.filter(q=>(ts[q.template_id]||0)<templateLimit);if(capped.length)candidates=capped;else if(!notices.includes('Ϊ��֤֪ʶ�㸲�ǲ���������⣬�ѷſ�ģ����û�и�����Ŀ��'))notices.push('Ϊ��֤֪ʶ�㸲�ǲ���������⣬�ѷſ�ģ����û�и�����Ŀ��');
+ while(selected.length<size){let candidates=pool.filter(q=>!used.has(q.semantic_fingerprint));if(module==='common'){const min=Math.min(...candidates.map(q=>(state.knowledgeUsage[q.knowledge_id]||0)+(ks[q.knowledge_id]||0)));candidates=candidates.filter(q=>(state.knowledgeUsage[q.knowledge_id]||0)+(ks[q.knowledge_id]||0)===min);}let capped=candidates.filter(q=>(ts[q.template_id]||0)<templateLimit);if(capped.length)candidates=capped;else if(!notices.includes('为保证知识点覆盖并凑足独立题，已放宽模板配额；没有复制题目。'))notices.push('为保证知识点覆盖并凑足独立题，已放宽模板配额；没有复制题目。');
   candidates.sort((a,b)=>{
    const score=(q:Question)=>{
     const ku=(state.knowledgeUsage[q.knowledge_id]||0)+(ks[q.knowledge_id]||0);
@@ -25,11 +25,11 @@ export function draw(state:State,module:Module,mode:Mode,topic?:string):Paper{
    };return score(a)-score(b);
   });const q=candidates[0];selected.push(q);used.add(q.semantic_fingerprint);ks[q.knowledge_id]=(ks[q.knowledge_id]||0)+1;ts[q.template_id]=(ts[q.template_id]||0)+1;ds[q.difficulty]=(ds[q.difficulty]||0)+1;
  }
- if(selected.some(q=>state.usage[q.question_id]))notices.push('�������������⣺��ǰ�����븴ϰ���ǡ���Ŀ�������ޣ�����޷�һֱ���ظ���');
+ if(selected.some(q=>state.usage[q.question_id]))notices.push('本卷包含已用题：当前题库进入复习覆盖。题目数量有限，跨卷无法一直不重复。');
  return {id:uid(),module,mode,ids:selected.map(q=>q.question_id),answers:{},submitted:[],flags:[],index:0,paused:false,created:new Date().toISOString(),notices};
 }
 export function startPaper(state:State,p:Paper){for(const id of p.ids){const q=questionById[id];state.usage[id]=(state.usage[id]||0)+1;state.knowledgeUsage[q.knowledge_id]=(state.knowledgeUsage[q.knowledge_id]||0)+1;}state.active=p;}
-export function record(state:State,p:Paper,id:string,selected:number){if(p.submitted.includes(id))return;const q=questionById[id];if(!q||selected< -1||selected>=q.options.length)throw Error('����Ч');const at=new Date().toISOString(),correct=selected===q.answer;const first=!state.attempts.some(a=>a.question===id);state.attempts.push({id:uid(),session:p.id,question:id,knowledge:q.knowledge_id,module:q.module,selected,correct,at,first});p.answers[id]=selected;p.submitted.push(id);
+export function record(state:State,p:Paper,id:string,selected:number){if(p.submitted.includes(id))return;const q=questionById[id];if(!q||selected< -1||selected>=q.options.length)throw Error('答案无效');const at=new Date().toISOString(),correct=selected===q.answer;const first=!state.attempts.some(a=>a.question===id);state.attempts.push({id:uid(),session:p.id,question:id,knowledge:q.knowledge_id,module:q.module,selected,correct,at,first});p.answers[id]=selected;p.submitted.push(id);
  const existing=state.mistakes[id];
  if(!correct){const m: Mistake=existing||{question:id,selected,firstAt:at,lastAt:at,errors:0,practices:0,streak:0,variant:false,successSessions:[],mastered:false,due:at};m.errors++;m.practices++;m.selected=selected;m.lastAt=at;m.streak=0;m.variant=false;m.successSessions=[];m.mastered=false;m.due=at;state.mistakes[id]=m;}
  else if(existing)advance(existing,p.id,false,at);

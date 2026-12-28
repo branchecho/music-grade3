@@ -16,13 +16,13 @@ test('100% of active common facts have three genuinely different question forms'
  for(const k of commonKnowledge.filter(k=>k.status==='verified')){const qs=commonQuestions.filter(q=>q.knowledge_id===k.id);assert.equal(qs.length,3,k.id);assert.equal(new Set(qs.map(q=>q.template_id)).size,3);}
 });
 test('spelling-aware music logic independently distinguishes enharmonic intervals',()=>{
- assert.deepEqual(interval('C4','D#4'),{degree:2,semitones:3,name:'������'});
- assert.equal(interval('C4','Eb4').name,'С����');assert.equal(interval('B4','F5').name,'�����');assert.equal(interval('F4','B4').name,'���Ķ�');assert.equal(interval('E4','Eb5').name,'���˶�');
- assert.equal(chord(['C4','E4','G4']),'��������');assert.equal(chord(['D4','F4','A4']),'С������');assert.equal(chord(['Ab4','C5','E5']),'��������');assert.equal(chord(['F#4','A4','C5']),'��������');assert.equal(chord(['C4','Fb4','G4']),'�������ȵ���');
+ assert.deepEqual(interval('C4','D#4'),{degree:2,semitones:3,name:'增二度'});
+ assert.equal(interval('C4','Eb4').name,'小三度');assert.equal(interval('B4','F5').name,'减五度');assert.equal(interval('F4','B4').name,'增四度');assert.equal(interval('E4','Eb5').name,'减八度');
+ assert.equal(chord(['C4','E4','G4']),'大三和弦');assert.equal(chord(['D4','F4','A4']),'小三和弦');assert.equal(chord(['Ab4','C5','E5']),'增三和弦');assert.equal(chord(['F#4','A4','C5']),'减三和弦');assert.equal(chord(['C4','Fb4','G4']),'不是三度叠置');
  assert.deepEqual(scale('G4','major'),['G4','A4','B4','C5','D5','E5','F#5']);assert.deepEqual(scale('E4','harmonic'),['E4','F#4','G4','A4','B4','C5','D#5']);assert.deepEqual(scale('D4','harmonic'),['D4','E4','F4','G4','A4','Bb4','C#5']);assert.equal(sumDuration('B4:q. B4:8'),2);assert.equal(sumDuration('B4:8. B4:16',8),2);assert.equal(sumDuration('B4:wr B4:hr'),6);
 });
 test('source answers agree with independent interval/chord/duration calculation',()=>{
- const expected:Record<string,[string,string]>={'TH-2-1':['interval','���Ķ�'],'TH-2-3':['chord','��������'],'TH-3-3':['stem','С����'],'TH-4-8':['chord','��������'],'TH-6-3':['stem','�����'],'TH-7-5':['stem','���˶�'],'TH-8-1':['interval','���Ķ�'],'TH-8-9':['interval','С����'],'TH-9-2':['interval','������'],'TH-9-4':['stem','С����'],'TH-10-9':['chord','��������'],'TH-10-10':['stem','С����']};
+ const expected:Record<string,[string,string]>={'TH-2-1':['interval','增四度'],'TH-2-3':['chord','增三和弦'],'TH-3-3':['stem','小六度'],'TH-4-8':['chord','减三和弦'],'TH-6-3':['stem','大二度'],'TH-7-5':['stem','减八度'],'TH-8-1':['interval','纯四度'],'TH-8-9':['interval','小六度'],'TH-9-2':['interval','大六度'],'TH-9-4':['stem','小二度'],'TH-10-9':['chord','大三和弦'],'TH-10-10':['stem','小二度']};
  for(const [id,[type,target]]of Object.entries(expected)){const q=questionById[id];assert.equal(q.status,'verified');const score=type==='stem'?q.score:q.options[q.answer].score;const ns=score!.notes.split(':')[0].split('+');assert.equal(type==='chord'?chord(ns):interval(ns[0],ns[1]).name,target,id);}
  assert.equal(sumDuration(questionById['TH-10-3'].score!.notes),3);
 });

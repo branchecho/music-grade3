@@ -1,5 +1,7 @@
 # music-grade3 · 音乐小阶梯
 
+[打开在线网站](https://branchecho.github.io/music-grade3/) · [GitHub 仓库](https://github.com/branchecho/music-grade3) · [验收记录](reports/ACCEPTANCE_REPORT.md) · [线上浏览器测试](reports/ONLINE_BROWSER_TEST_REPORT.md)
+
 适合小学三年级儿童的基本乐科三级练习网站。React + TypeScript + Vite，VexFlow真实五线谱，IndexedDB本地学习记录。核心功能完全在静态网站运行，没有登录、后端或付费API。
 
 ## 本阶段题库

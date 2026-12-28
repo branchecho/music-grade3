@@ -13,7 +13,8 @@ try{
  await page.screenshot({path:'reports/desktop-home.png',fullPage:true});pass('desktop home and four entrances');
  await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();
  await page.getByRole('button',{name:'开始综合刷题'}).click();await page.getByRole('heading',{name:/第 1/}).waitFor();
- const hasScore=await page.locator('svg').count();
+ for(let i=0;i<49 && !(await page.locator('.score svg').count());i++)await page.getByRole('button',{name:'下一题',exact:true}).click();
+ await page.locator('.score svg').first().waitFor();assert.equal(await page.getByRole('alert').count(),0);pass('live structured staff notation renders');
  const q=await page.evaluate(async()=>{const request=indexedDB.open('music-grade3-learning',2);const db=await new Promise((res,rej)=>{request.onsuccess=()=>res(request.result);request.onerror=()=>rej(request.error)});return await new Promise((res,rej)=>{const req=db.transaction('records').objectStore('records').get('state');req.onsuccess=()=>res(req.result.active);req.onerror=()=>rej(req.error)});});
  await page.locator('.option').first().click();await page.getByRole('button',{name:'提交本题'}).click();await page.locator('.explanation').first().waitFor();pass('practice immediate detailed explanation');
  await page.reload();await page.locator('.explanation').first().waitFor();pass('IndexedDB persistence after refresh');

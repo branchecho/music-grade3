@@ -1,0 +1,14 @@
+node_modules/
+dist/
+sources/
+work/
+playwright-report/
+test-results/
+.env*
+!.env.example
+*.pdf
+*.png
+*.jpg
+*.jpeg
+reports/test-backup*.json
+*.tsbuildinfo

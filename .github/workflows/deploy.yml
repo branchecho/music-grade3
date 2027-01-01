@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run audit
+      - run: npx tsx scripts/duplicates.ts
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node tests/run-browser.mjs

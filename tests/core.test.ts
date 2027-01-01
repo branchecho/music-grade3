@@ -6,6 +6,12 @@ import {draw,initialState,startPaper,record,finish,stats,resumePaper} from '../s
 import {commonKnowledge,commonQuestions} from '../src/data/common';
 import {exportBackup,importBackup,migrate} from '../src/storage';
 import {validateQuestion} from '../src/validator';
+test('duplicate options are rejected and old duplicate-option selections migrate safely',()=>{
+ const q=questionById['TH-3-3'];assert.equal(q.options.length,3);assert.equal(q.answer,2);
+ assert(validateQuestion({...q,options:[...q.options,q.options[0]],reasons:[...q.reasons,q.reasons[0]]}).errors.includes('duplicate-options'));
+ const s=initialState();const p=draw(s,'theory','practice');p.answers['TH-3-3']=3;s.active=p;
+ const restored=importBackup(exportBackup(s));assert.equal(restored.active?.answers['TH-3-3'],0);assert.equal(restored.attempts.length,0);
+});
 test('switching modes preserves drafts, answers and independent paper identity',()=>{
  const s=initialState(),p=draw(s,'theory','practice');startPaper(s,p);p.answers[p.ids[0]]=0;p.index=2;
  const e=draw(s,'theory','exam');assert.notEqual(e.ids[0],p.ids[0]);startPaper(s,e);

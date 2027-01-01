@@ -93,3 +93,6 @@ rows.forEach(([n,g,s,r,a,issue],idx)=>{
  if(subjects.length>=2)make(2,`资料中，哪个对象的${r}对应“${a}”？`,subjects,subjects.map((x,i)=>i===0?`第${n}条记录${s}与${a}的对应。`:`${x}对应的是${rows.find(row=>row[2]===x&&row[3]===r)?.[4]||'其他事实'}，不能与${a}混用。`));
  make(3,`判断：“${s}的${r}是${pool[0]}。”`,['错误','正确'],[`这是错误搭配，正确事实是${s}——${a}。`,`题目把${a}换成了${pool[0]}，与复习资料不一致，因此不能判断为正确。`]);
 });
+
+// Multiple facts with the same subject/relation must not generate identical judgments.
+{const used=new Set<string>();for(const q of commonQuestions){const key=q.stem+JSON.stringify(q.options.map(o=>o.text).sort());if(used.has(key)){const k=commonKnowledge.find(k=>k.id===q.knowledge_id)!;q.stem='判断：'+k.fact+'。';q.options=[{text:'正确'},{text:'错误'}];q.answer=0;q.reasons=['资料记载的正确事实是：'+k.fact+'。','这句话与老师资料一致，应判断为正确。'];}used.add(q.stem+JSON.stringify(q.options.map(o=>o.text).sort()));}}

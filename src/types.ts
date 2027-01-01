@@ -7,5 +7,5 @@ export interface Question { question_id:string; knowledge_id:string; template_id
 export type Check={type:'interval';target:string}|{type:'chord';target:string}|{type:'duration';target:number}|{type:'scale';target:string[]};
 export interface Attempt {id:string;session:string;question:string;knowledge:string;module:Module;selected:number;correct:boolean;at:string;first:boolean;}
 export interface Mistake {question:string;selected:number;firstAt:string;lastAt:string;errors:number;practices:number;streak:number;variant:boolean;successSessions:string[];mastered:boolean;due:string;}
-export interface Paper {id:string;module:Module;mode:Mode;ids:string[];answers:Record<string,number>;submitted:string[];flags:string[];index:number;paused:boolean;created:string;finished?:string;score?:number; notices:string[];}
-export interface State {version:2;bankVersion:string;attempts:Attempt[];mistakes:Record<string,Mistake>;papers:Paper[];active?:Paper;usage:Record<string,number>;knowledgeUsage:Record<string,number>;}
+export interface Paper {topic?:string;id:string;module:Module;mode:Mode;ids:string[];answers:Record<string,number>;submitted:string[];flags:string[];index:number;paused:boolean;created:string;finished?:string;score?:number; notices:string[];}
+export interface State {version:2;bankVersion:string;attempts:Attempt[];mistakes:Record<string,Mistake>;papers:Paper[];active?:Paper;drafts?:Paper[];usage:Record<string,number>;knowledgeUsage:Record<string,number>;}

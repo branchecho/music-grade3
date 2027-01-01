@@ -13,6 +13,13 @@ try{
  await page.screenshot({path:'reports/desktop-home.png',fullPage:true});pass('desktop home and four entrances');
  await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();
  await page.getByRole('button',{name:'开始综合刷题'}).click();await page.getByRole('heading',{name:/第 1/}).waitFor();
+ const firstStem=await page.locator('.question-card .stem').innerText();
+ await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();await page.getByRole('button',{name:'开始模拟考试'}).click();
+ assert((await page.locator('.quiz-head').innerText()).includes('模拟考试'));
+ await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();await page.getByRole('combobox',{name:'选择专项知识点'}).selectOption({index:1});await page.getByRole('button',{name:'开始专项训练'}).click();assert((await page.locator('.quiz-head').innerText()).includes('专项训练'));
+ await page.reload();assert((await page.locator('.quiz-head').innerText()).includes('专项训练'));
+ await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();await page.getByRole('button',{name:'开始综合刷题'}).click();assert.equal(await page.locator('.question-card .stem').innerText(),firstStem);
+ pass('mode switching opens distinct papers, preserves drafts across refresh and resumes original practice');
  for(let i=0;i<49 && !(await page.locator('.score svg').count());i++)await page.getByRole('button',{name:'下一题',exact:true}).click();
  await page.locator('.score svg').first().waitFor();assert.equal(await page.getByRole('alert').count(),0);pass('live structured staff notation renders');
  const q=await page.evaluate(async()=>{const request=indexedDB.open('music-grade3-learning',2);const db=await new Promise((res,rej)=>{request.onsuccess=()=>res(request.result);request.onerror=()=>rej(request.error)});return await new Promise((res,rej)=>{const req=db.transaction('records').objectStore('records').get('state');req.onsuccess=()=>res(req.result.active);req.onerror=()=>rej(req.error)});});

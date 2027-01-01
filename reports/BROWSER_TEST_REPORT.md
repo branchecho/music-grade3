@@ -3,6 +3,7 @@
 URL: http://127.0.0.1:5173/music-grade3/
 
 - PASS desktop home and four entrances
+- PASS mode switching opens distinct papers, preserves drafts across refresh and resumes original practice
 - PASS live structured staff notation renders
 - PASS practice immediate detailed explanation
 - PASS IndexedDB persistence after refresh

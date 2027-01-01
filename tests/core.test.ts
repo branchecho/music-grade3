@@ -2,10 +2,17 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {questions,allQuestions,knowledge,questionById} from '../src/bank';
 import {interval,chord,scale,sumDuration,tokens,pitch} from '../src/theory';
-import {draw,initialState,startPaper,record,finish,stats} from '../src/engine';
+import {draw,initialState,startPaper,record,finish,stats,resumePaper} from '../src/engine';
 import {commonKnowledge,commonQuestions} from '../src/data/common';
 import {exportBackup,importBackup,migrate} from '../src/storage';
 import {validateQuestion} from '../src/validator';
+test('switching modes preserves drafts, answers and independent paper identity',()=>{
+ const s=initialState(),p=draw(s,'theory','practice');startPaper(s,p);p.answers[p.ids[0]]=0;p.index=2;
+ const e=draw(s,'theory','exam');assert.notEqual(e.ids[0],p.ids[0]);startPaper(s,e);
+ assert.equal(s.active?.mode,'exam');assert.equal(s.drafts?.[0].id,p.id);
+ const usage={...s.usage};resumePaper(s,s.drafts![0]);assert.equal(s.active?.index,2);assert.equal(s.active?.answers[p.ids[0]],0);assert.deepEqual(s.usage,usage);
+ assert.equal(s.drafts?.[0].id,e.id);assert.equal(importBackup(exportBackup(s)).drafts?.[0].id,e.id);
+});
 test('independent validator checks every eligible calculation family',()=>{for(const q of questions)assert.deepEqual(validateQuestion(q).errors,[],q.question_id);});
 test('100 source theory records; verified questions contain full explanation and unique answer index',()=>{
  assert.equal(allQuestions.filter(q=>q.module==='theory').length,100);

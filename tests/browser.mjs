@@ -28,6 +28,12 @@ try{
  await page.setViewportSize({width:390,height:844});await page.goto(base+'#home');await page.screenshot({path:'reports/mobile-home.png',fullPage:true});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));pass('mobile width without page overflow');
  await page.getByRole('navigation').getByRole('link',{name:'乐理知识'}).click();await page.getByRole('button',{name:'开始综合刷题'}).click();await page.locator('.option').first().waitFor();await page.screenshot({path:'reports/mobile-quiz.png',fullPage:true});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));pass('mobile quiz with scrollable notation');
  if(base.includes('127.0.0.1')&&!process.env.SKIP_GALLERY){
+  await page.setViewportSize({width:1450,height:600});
+  await page.evaluate(async()=>{const {mountBeamFixture}=await import('/music-grade3/tests/gallery.tsx');mountBeamFixture();});
+  await page.locator('#beam-fixture svg').waitFor();
+  assert.equal(await page.locator('#beam-fixture .vf-beam').count(),5);
+  assert.equal(await page.locator('#beam-fixture .vf-flag').count(),1);
+  pass('beamed notes suppress individual flags; standalone eighth note retains its flag');
   // Render every active score through the actual React/VexFlow component, not a mock.
   await page.evaluate(async()=>{const {mountGallery}=await import('/music-grade3/tests/gallery.tsx');return mountGallery();});
   await page.waitForTimeout(2500);assert.equal(await page.getByRole('alert').count(),0);const count=await page.locator('svg').count();assert(count>60);await page.screenshot({path:'reports/notation-gallery.png',fullPage:true});pass('all active score examples render with local fonts ('+count+' SVGs)');

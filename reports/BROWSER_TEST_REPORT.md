@@ -14,6 +14,7 @@ URL: http://127.0.0.1:5173/music-grade3/
 - PASS JSON restore with confirmation and pre-restore backup
 - PASS mobile width without page overflow
 - PASS mobile quiz with scrollable notation
+- PASS beamed notes suppress individual flags; standalone eighth note retains its flag
 - PASS all active score examples render with local fonts (188 SVGs)
 - PASS no uncaught browser errors
 
